@@ -187,10 +187,6 @@ if analyze_btn and text.strip():
             
             # Progress bar for confidence
             st.progress(float(confidence))
-            
-            # Raw output (collapsible)
-            with st.expander("View raw model output"):
-                st.json(output)
                 
         except Exception as e:
             st.error(f"Error during analysis: {str(e)}")
