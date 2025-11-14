@@ -2,24 +2,24 @@
 
 A web application for real-time sentiment analysis using TinyBERT.
 
-## 🌐 Live App
+## Live App
 
 **Deployed at:** https://sentimentanalysis-by-siwar.streamlit.app/
 
-## 🚀 Features
+## Features
 
 - Real-time sentiment analysis (Positive/Negative)
 - Confidence scoring
 - Cloud-based model (AWS S3)
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Frontend**: Streamlit
 - **ML**: PyTorch, Transformers, TinyBERT
 - **Cloud**: AWS S3
 - **Deployment**: Streamlit Community Cloud
 
-## 📋 How to Use
+## How to Use
 
 1. Visit the app link above
 2. Click "Download Model" (first time only)
