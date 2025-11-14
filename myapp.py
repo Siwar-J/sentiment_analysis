@@ -98,7 +98,7 @@ def download_dir(local_path, s3_prefix):
                 s3.download_file(bucket_name, s3_key, local_file)
 
 # Header Section
-st.markdown('<div class="main-header">🧠 Sentiment Analysis</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-header">Sentiment Analysis</div>', unsafe_allow_html=True)
 st.markdown('<div class="subheader">Analyze the sentiment of your text using advanced AI models</div>', unsafe_allow_html=True)
 
 # Initialize session state for model download status
@@ -118,31 +118,25 @@ with st.sidebar:
     3. Click 'Analyze Sentiment' to get results
     """)
 
-# Main content area
-col1, col2 = st.columns([1, 1])
 
-with col1:
-    st.subheader("📥 Model Setup")
-    if not st.session_state.model_downloaded:
-        if st.button("Download Model", type="primary", use_container_width=True):
-            with st.spinner("🔄 Downloading model... This may take a few moments."):
-                try:
-                    download_dir(local_path, s3_prefix)
-                    st.session_state.model_downloaded = True
-                    st.success("✅ Model downloaded successfully!")
-                except Exception as e:
-                    st.error(f"❌ Error downloading model: {str(e)}")
-    else:
-        st.markdown('<div class="success-box">✅ Model ready for analysis</div>', unsafe_allow_html=True)
+st.subheader("Model Setup")
+if not st.session_state.model_downloaded:
+    if st.button("Download Model", type="primary", use_container_width=True):
+        with st.spinner("Downloading model... This may take a few moments."):
+            try:
+                download_dir(local_path, s3_prefix)
+                st.session_state.model_downloaded = True
+                st.success("Model downloaded successfully!")
+            except Exception as e:
+                st.error(f"Error downloading model: {str(e)}")
+else:
+    st.markdown('<div class="success-box">Model ready for analysis</div>', unsafe_allow_html=True)
 
-with col2:
-    st.subheader("ℹ️ Status")
-    device = "GPU 🚀" if torch.cuda.is_available() else "CPU ⚡"
-    st.metric("Computation Device", device)
+
 
 # Sentiment Analysis Section
 st.markdown("---")
-st.subheader("🔍 Analyze Your Text")
+st.subheader("Analyze Your Text")
 
 text = st.text_area(
     "Enter your text for sentiment analysis:",
@@ -166,7 +160,7 @@ if clear_btn:
     st.rerun()
 
 if analyze_btn and text.strip():
-    with st.spinner("🔍 Analyzing sentiment..."):
+    with st.spinner("Analyzing sentiment..."):
         try:
             device = torch.device('cuda') if torch.cuda.is_available() else torch.device('cpu')
             classifier = pipeline('text-classification', model=local_path, device=device)
@@ -174,7 +168,7 @@ if analyze_btn and text.strip():
             
             # Display results in a more user-friendly way
             st.markdown("---")
-            st.subheader("📊 Analysis Results")
+            st.subheader("Analysis Results")
             
             sentiment = output[0]['label']
             confidence = output[0]['score']
@@ -199,11 +193,11 @@ if analyze_btn and text.strip():
                 st.json(output)
                 
         except Exception as e:
-            st.error(f"❌ Error during analysis: {str(e)}")
+            st.error(f"Error during analysis: {str(e)}")
             st.info("Please ensure the model is downloaded correctly.")
 
 elif analyze_btn and not text.strip():
-    st.warning("⚠️ Please enter some text to analyze.")
+    st.warning("Please enter some text to analyze.")
 
 # Footer
 st.markdown("---")
